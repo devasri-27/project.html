@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: #333399;
+        }
+
+        input, button {
+            margin: 15px;
+            padding: 10px;
+        }
+
+        button {
+            background: #333399;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>Upload Your Resume</p>
+
+    <input type="file" id="resume"
+           accept=".pdf,.txt,.doc,.docx">
+
+    <br>
+
+    <button onclick="analyzeResume()">
+        Analyze Resume
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function analyzeResume() {
+
+    let file = document.getElementById("resume").files[0];
+
+    if (!file) {
+        alert("Please upload your resume!");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Resume uploaded successfully!<br>" +
+        "File Name: " + file.name +
+        "<br>File Size: " + file.size + " bytes";
+
+}
+
+</script>
+
+</body>
+</html>
